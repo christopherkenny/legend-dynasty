@@ -2,18 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2025-07-12">
+<meta name="dcterms.date" content="2026-11-30">
 
 <title>War – LeGeND Dynasty</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -34,18 +40,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="./legend-family-icon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3fced2653c1411365395c6308d7f7025.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-1e815c4c50043f7e8fc9161d15dcdabb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-3fced2653c1411365395c6308d7f7025.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ea5cf2a5e90c3ae677599e21642e315d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b348d5b559a602027a1f18095d1d555f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-ea5cf2a5e90c3ae677599e21642e315d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -78,14 +85,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/react-18.2.0/react-dom.min.js"></script>
 <script src="site_libs/reactwidget-2.0.0/react-tools.js"></script>
 <script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<link href="site_libs/reactable-0.4.4/reactable.css" rel="stylesheet">
-<script src="site_libs/reactable-binding-0.4.4/reactable.js"></script>
+<link href="site_libs/reactable-0.4.5/reactable.css" rel="stylesheet">
+<script src="site_libs/reactable-binding-0.4.5/reactable.js"></script>
 
 
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -108,6 +115,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -137,13 +145,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -237,6 +251,7 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -251,18 +266,18 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./legend-family-icon.png" alt="" class="navbar-logo">
+    <img src="./legend-family-icon.png" alt="" class="navbar-logo light-content">
+    <img src="./legend-family-icon.png" alt="" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">LeGeND Dynasty</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -298,8 +313,9 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -311,7 +327,7 @@ ul.task-list li input[type="checkbox"] {
         
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -327,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Last Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">July 12, 2025</p>
+      <p class="date">November 30, 2026</p>
     </div>
   </div>
   
@@ -342,24 +358,24 @@ ul.task-list li input[type="checkbox"] {
 <div class="column-screen-inset">
 <div class="cell">
 <div class="cell-output-display">
-<div id="skkuyrojre" class=".gt_table" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="youynesbfd" class=".gt_table" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <style>@import url("https://fonts.googleapis.com/css2?family=Martel+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-#skkuyrojre table {
+#youynesbfd table {
   font-family: 'Martel Sans', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#skkuyrojre thead, #skkuyrojre tbody, #skkuyrojre tfoot, #skkuyrojre tr, #skkuyrojre td, #skkuyrojre th {
+#youynesbfd thead, #youynesbfd tbody, #youynesbfd tfoot, #youynesbfd tr, #youynesbfd td, #youynesbfd th {
   border-style: none;
 }
 
-#skkuyrojre p {
+#youynesbfd p {
   margin: 0;
   padding: 0;
 }
 
-#skkuyrojre .gt_table {
+#youynesbfd .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -385,12 +401,12 @@ ul.task-list li input[type="checkbox"] {
   border-left-color: #D3D3D3;
 }
 
-#skkuyrojre .gt_caption {
+#youynesbfd .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#skkuyrojre .gt_title {
+#youynesbfd .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -402,7 +418,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-width: 0;
 }
 
-#skkuyrojre .gt_subtitle {
+#youynesbfd .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -414,7 +430,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-width: 0;
 }
 
-#skkuyrojre .gt_heading {
+#youynesbfd .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -426,13 +442,13 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#skkuyrojre .gt_bottom_border {
+#youynesbfd .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#skkuyrojre .gt_col_headings {
+#youynesbfd .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -447,7 +463,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#skkuyrojre .gt_col_heading {
+#youynesbfd .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -467,7 +483,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#skkuyrojre .gt_column_spanner_outer {
+#youynesbfd .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -479,15 +495,15 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 4px;
 }
 
-#skkuyrojre .gt_column_spanner_outer:first-child {
+#youynesbfd .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#skkuyrojre .gt_column_spanner_outer:last-child {
+#youynesbfd .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#skkuyrojre .gt_column_spanner {
+#youynesbfd .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -499,11 +515,11 @@ ul.task-list li input[type="checkbox"] {
   width: 100%;
 }
 
-#skkuyrojre .gt_spanner_row {
+#youynesbfd .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#skkuyrojre .gt_group_heading {
+#youynesbfd .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -529,7 +545,7 @@ ul.task-list li input[type="checkbox"] {
   text-align: left;
 }
 
-#skkuyrojre .gt_empty_group_heading {
+#youynesbfd .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -544,15 +560,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 
-#skkuyrojre .gt_from_md > :first-child {
+#youynesbfd .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#skkuyrojre .gt_from_md > :last-child {
+#youynesbfd .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#skkuyrojre .gt_row {
+#youynesbfd .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -571,7 +587,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#skkuyrojre .gt_stub {
+#youynesbfd .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -584,7 +600,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#skkuyrojre .gt_stub_row_group {
+#youynesbfd .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -598,15 +614,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: top;
 }
 
-#skkuyrojre .gt_row_group_first td {
+#youynesbfd .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#skkuyrojre .gt_row_group_first th {
+#youynesbfd .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#skkuyrojre .gt_summary_row {
+#youynesbfd .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -616,16 +632,16 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#skkuyrojre .gt_first_summary_row {
+#youynesbfd .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#skkuyrojre .gt_first_summary_row.thick {
+#youynesbfd .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#skkuyrojre .gt_last_summary_row {
+#youynesbfd .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -635,7 +651,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#skkuyrojre .gt_grand_summary_row {
+#youynesbfd .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -645,7 +661,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#skkuyrojre .gt_first_grand_summary_row {
+#youynesbfd .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -655,7 +671,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-color: #D3D3D3;
 }
 
-#skkuyrojre .gt_last_grand_summary_row_top {
+#youynesbfd .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -665,11 +681,11 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#skkuyrojre .gt_striped {
+#youynesbfd .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#skkuyrojre .gt_table_body {
+#youynesbfd .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -678,7 +694,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#skkuyrojre .gt_footnotes {
+#youynesbfd .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -692,7 +708,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#skkuyrojre .gt_footnote {
+#youynesbfd .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -701,7 +717,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#skkuyrojre .gt_sourcenotes {
+#youynesbfd .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -715,7 +731,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#skkuyrojre .gt_sourcenote {
+#youynesbfd .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -723,77 +739,77 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#skkuyrojre .gt_left {
+#youynesbfd .gt_left {
   text-align: left;
 }
 
-#skkuyrojre .gt_center {
+#youynesbfd .gt_center {
   text-align: center;
 }
 
-#skkuyrojre .gt_right {
+#youynesbfd .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#skkuyrojre .gt_font_normal {
+#youynesbfd .gt_font_normal {
   font-weight: normal;
 }
 
-#skkuyrojre .gt_font_bold {
+#youynesbfd .gt_font_bold {
   font-weight: bold;
 }
 
-#skkuyrojre .gt_font_italic {
+#youynesbfd .gt_font_italic {
   font-style: italic;
 }
 
-#skkuyrojre .gt_super {
+#youynesbfd .gt_super {
   font-size: 65%;
 }
 
-#skkuyrojre .gt_footnote_marks {
+#youynesbfd .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#skkuyrojre .gt_asterisk {
+#youynesbfd .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#skkuyrojre .gt_indent_1 {
+#youynesbfd .gt_indent_1 {
   text-indent: 5px;
 }
 
-#skkuyrojre .gt_indent_2 {
+#youynesbfd .gt_indent_2 {
   text-indent: 10px;
 }
 
-#skkuyrojre .gt_indent_3 {
+#youynesbfd .gt_indent_3 {
   text-indent: 15px;
 }
 
-#skkuyrojre .gt_indent_4 {
+#youynesbfd .gt_indent_4 {
   text-indent: 20px;
 }
 
-#skkuyrojre .gt_indent_5 {
+#youynesbfd .gt_indent_5 {
   text-indent: 25px;
 }
 
-#skkuyrojre .katex-display {
+#youynesbfd .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#skkuyrojre div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#youynesbfd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
-<div id="skkuyrojre" class="reactable html-widget" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="skkuyrojre">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"name":["Timbo_II","Ptlnd","Mighty M","Lucky Doog","Ribal","Rob E","Tor","Gunner","Alfredo","Piraka9011","Stephen Hawking","shadowman","tokyo","sebañauxlx","cctvBender","radtke32boss","tom","UZI UZI UZI","d7g41","TANMAY","Barlow716","DOM6CI","Pazzo","Havok","SlickTrick.2","Prince","JxxStorm™","christopher26","JUNIOR"],"tag":["#JJPQ9C9RP","#802YJU8CU","#8QVQJJ99G","#PUUQ08JG","#2908VQ08","#89U82VQ0R","#2YPC0CCJV","#2J0RC0JC","#2VJLYC8J","#9GQRJVV","#2QPLG08U","#RQQJQLR2","#L989QP2YQ","#PQR8LLQJU","#28UP9VCJ9","#2LQ0R0PCV","#LRGCYJGYC","#C0J9VRGV","#898JGUU80","#92CJPJPCL","#GUG0R829","#UR2V9P2PR","#8JGJGR982","#YYVL88CG","#P0VR2Q20P","#L8VG22P9","#2C2GJ82JL","#P8CRCUP0","#920PYPRJ"],"fame_119-04":[2350,2850,2700,2300,1600,2600,1950,0,0,0,2200,0,0,0,0,0,0,0,0,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"fame_120-01":[2450,2400,2000,2200,2700,2400,1650,200,450,600,0,450,0,0,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"fame_120-02":[2600,2800,2700,2100,2250,2600,1600,1600,1175,0,0,400,0,0,0,"NA","NA","NA","NA",1600,"NA","NA","NA","NA","NA","NA","NA","NA","NA"],"fame_120-03":[3200,2100,2200,2000,2300,2000,1500,1500,1675,200,0,800,0,0,0,"NA",0,"NA","NA",0,0,0,"NA","NA","NA","NA","NA","NA","NA"],"fame_120-04":[3300,2600,2600,2700,2400,2200,2350,700,200,1350,0,0,0,0,0,"NA",200,"NA","NA",0,0,500,0,1100,"NA","NA","NA","NA","NA"],"fame_121-01":[2500,2550,2100,2600,2550,2100,1600,800,0,800,0,450,0,0,"NA","NA",0,"NA","NA","NA","NA",850,"NA",1600,150,"NA","NA","NA","NA"],"fame_121-02":[2900,2550,2300,2200,2550,2400,1950,1500,900,850,0,0,0,0,"NA","NA",0,"NA","NA",300,"NA",1425,"NA",1200,450,0,0,"NA","NA"],"fame_121-03":[2550,3050,2200,2300,2350,2500,2450,1800,1250,1050,0,0,0,0,"NA","NA",0,"NA","NA",0,"NA",200,"NA",1700,0,0,0,"NA","NA"],"fame_121-04":[2900,2750,2700,2100,2050,2600,2600,700,1400,700,0,0,0,0,"NA","NA",0,"NA","NA",0,"NA",0,"NA",1350,0,0,0,"NA","NA"],"fame_121-05":[2800,2500,2500,2300,2300,1100,2100,1100,450,450,0,0,0,0,"NA","NA",0,"NA","NA",0,"NA",1800,"NA",0,0,0,0,0,"NA"],"fame_122-1":[1950,1300,1600,1800,1350,1800,1000,1300,450,500,500,0,0,0,"NA","NA",0,"NA","NA","NA","NA",0,"NA",0,"NA","NA","NA","NA",0]},"columns":[{"id":"name","name":"name","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"left"},{"id":"tag","name":"tag","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"left"},{"id":"fame_119-04","name":"119-04","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_120-01","name":"120-01","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_120-02","name":"120-02","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_120-03","name":"120-03","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_120-04","name":"120-04","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_121-01","name":"121-01","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_121-02","name":"121-02","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_121-03","name":"121-03","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_121-04","name":"121-04","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_121-05","name":"121-05","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_122-1","name":"122-1","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"}],"defaultPageSize":50,"showPageSizeOptions":false,"pageSizeOptions":[10,25,50,100],"paginationType":"numbers","showPagination":true,"showPageInfo":true,"minRows":1,"highlight":true,"compact":true,"height":"auto","theme":{"color":"#333333","backgroundColor":"#FFFFFF","stripedColor":"rgba(128,128,128,0.05)","style":{"font-family":"'Martel Sans', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif","fontSize":"16px"},"tableStyle":{"borderTopStyle":"solid","borderTopWidth":"2px","borderTopColor":"#D3D3D3"},"headerStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3"},"groupHeaderStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3"},"cellStyle":{"fontWeight":"normal"}},"elementId":"skkuyrojre","dataKey":"e8ac7aadb658e4f6471f116a61e45fda"},"children":[]},"class":"reactR_markup"},"evals":["tag.attribs.columns.0.style","tag.attribs.columns.1.style","tag.attribs.columns.2.style","tag.attribs.columns.3.style","tag.attribs.columns.4.style","tag.attribs.columns.5.style","tag.attribs.columns.6.style","tag.attribs.columns.7.style","tag.attribs.columns.8.style","tag.attribs.columns.9.style","tag.attribs.columns.10.style","tag.attribs.columns.11.style","tag.attribs.columns.12.style"],"jsHooks":[]}</script>
+<div id="youynesbfd" class="reactable html-widget" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="youynesbfd">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"name":["Ptlnd","Rob E","Mighty M","⚡X.MAN⚡","Havok","X.MAN2","Lucky Doog","Timbo_II","SumeetD","Vlone","Piraka9011","Lee Jandro","Stephen Hawking","Alfredo","crosby","Gunner","nofipm yt","Zaner","jamesie poo","Dyhto","EvanBoss66","OBIE_91","poopinstank25","shadowman","aarmuk","Ethan A.","☆TYTAN☆","Nano","xx_empirer_xx","Joshy","Jey","Boom Boom","Mini Golem","klovn","JUNIOR","tom","TANMAY","R@f@el","TIAGO BR","Zimmermann","Heitor","Ethquake 2","Timx319","Ribal","X.MAN3"],"tag":["#802YJU8CU","#89U82VQ0R","#8QVQJJ99G","#229GLRLG9","#YYVL88CG","#CJYGQJVP2","#PUUQ08JG","#JJPQ9C9RP","#V2CPJ0LP","#PJGJCGQC9","#9GQRJVV","#L89CYVJQP","#2QPLG08U","#2VJLYC8J","#8VG8YLC","#2J0RC0JC","#G82RCYR","#PQUL8YRUR","#JLVVYPV","#PRR09L8R","#80Q02J8R0","#RJLLPYV9","#VR2RLCLJV","#RQQJQLR2","#VPRYVL0Q2","#80LUGQC9G","#92GVCJPLL","#Q0G22QU0U","#8ULU8VCQ","#298UUQUJ2","#YPRGP0YP","#298PQGYJ2","#LQ92Y02G","#8JYLPQUU","#920PYPRJ","#LRGCYJGYC","#92CJPJPCL","#8C2CQL2Q","#8U0GJ0L8","#QVQUCQ8","#UC0PR289G","#GCUJV9GVY","#2QYRVYV8L","#2908VQ08","#CU2V2UQQG"],"fame_136-03":[2950,2200,2200,450,2200,200,200,600,1300,0,600,0,200,0,0,1000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"fame_136-04":[2600,2300,2600,1150,2500,650,600,1650,800,0,0,600,0,450,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"fame_137-01":[3100,2200,2100,2300,2700,2500,1200,2500,200,1000,950,200,0,450,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"NA",500,"NA","NA","NA",0,"NA","NA","NA","NA","NA","NA","NA","NA","NA"],"fame_137-02":[2700,2300,1900,2150,2600,2250,1900,700,1600,700,500,700,0,450,0,0,450,0,0,0,0,0,0,0,0,0,0,0,0,0,"NA",0,0,0,0,0,0,"NA","NA","NA","NA","NA","NA","NA","NA"],"fame_137-03":[2700,2500,2100,300,2600,750,1500,1950,850,0,0,0,100,0,325,0,200,0,0,0,0,0,0,0,0,0,0,0,0,0,"NA",0,0,0,0,0,0,0,"NA","NA","NA","NA","NA","NA","NA"],"fame_137-04":[2600,2400,2600,2200,1600,650,2400,2000,1500,0,850,100,0,200,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"NA",0,0,0,0,0,0,0,"NA","NA","NA","NA","NA","NA","NA"],"fame_138-01":[1800,2500,2200,2300,2400,2400,1400,1600,1800,1700,900,0,0,0,0,500,0,0,0,0,0,0,0,0,0,0,0,0,"NA","NA","NA","NA",0,"NA",0,"NA","NA","NA",0,"NA","NA","NA","NA","NA","NA"],"fame_138-02":[2400,2500,2400,2450,2000,2550,2600,1200,1200,0,650,0,800,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"NA","NA","NA","NA",0,0,1450,"NA","NA","NA",0,0,"NA","NA","NA","NA","NA"],"fame_138-03":[2350,2500,1500,3300,0,2850,2400,2650,2000,800,500,1350,800,850,875,700,650,0,0,0,0,0,0,0,0,0,0,0,"NA","NA","NA","NA",0,0,550,"NA","NA","NA",0,0,0,0,0,"NA","NA"],"fame_138-04":[2850,2500,2900,2550,0,2050,2500,1050,1300,1600,0,0,600,0,975,0,200,400,0,0,0,0,0,0,0,0,0,0,"NA","NA","NA","NA",0,0,0,"NA","NA","NA",0,0,0,0,0,0,2100],"fame_138-5":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"NA","NA","NA","NA",0,0,0,"NA","NA","NA",0,0,0,0,0,0,0]},"columns":[{"id":"name","name":"name","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"left"},{"id":"tag","name":"tag","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"left"},{"id":"fame_136-03","name":"136-03","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_136-04","name":"136-04","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_137-01","name":"137-01","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_137-02","name":"137-02","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_137-03","name":"137-03","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_137-04","name":"137-04","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_138-01","name":"138-01","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_138-02","name":"138-02","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_138-03","name":"138-03","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_138-04","name":"138-04","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"},{"id":"fame_138-5","name":"138-5","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"right"}],"defaultPageSize":50,"showPageSizeOptions":false,"pageSizeOptions":[10,25,50,100],"paginationType":"numbers","showPagination":true,"showPageInfo":true,"minRows":1,"highlight":true,"compact":true,"height":"auto","theme":{"color":"#333333","backgroundColor":"#FFFFFF","stripedColor":"rgba(128,128,128,0.05)","style":{"font-family":"'Martel Sans', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif","fontSize":"16px"},"tableStyle":{"borderTopStyle":"solid","borderTopWidth":"2px","borderTopColor":"#D3D3D3"},"headerStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3"},"groupHeaderStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3"},"cellStyle":{"fontWeight":"normal"}},"elementId":"youynesbfd","dataKey":"8f60d986c0c9b3a74f32f717bb7ef836"},"children":[]},"class":"reactR_markup"},"evals":["tag.attribs.columns.0.style","tag.attribs.columns.1.style","tag.attribs.columns.2.style","tag.attribs.columns.3.style","tag.attribs.columns.4.style","tag.attribs.columns.5.style","tag.attribs.columns.6.style","tag.attribs.columns.7.style","tag.attribs.columns.8.style","tag.attribs.columns.9.style","tag.attribs.columns.10.style","tag.attribs.columns.11.style","tag.attribs.columns.12.style"],"jsHooks":[]}</script>
 </div>
 </div>
 </div>
@@ -806,15 +822,50 @@ ul.task-list li input[type="checkbox"] {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -866,13 +917,14 @@ ul.task-list li input[type="checkbox"] {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -892,7 +944,8 @@ ul.task-list li input[type="checkbox"] {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -901,8 +954,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -916,6 +1030,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1078,44 +1193,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1213,6 +1338,9 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Activity – LeGeND Dynasty</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -33,18 +39,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="./legend-family-icon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3fced2653c1411365395c6308d7f7025.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-1e815c4c50043f7e8fc9161d15dcdabb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-3fced2653c1411365395c6308d7f7025.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ea5cf2a5e90c3ae677599e21642e315d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b348d5b559a602027a1f18095d1d555f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-ea5cf2a5e90c3ae677599e21642e315d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -100,6 +107,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -129,13 +137,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -229,6 +243,7 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -243,18 +258,18 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./legend-family-icon.png" alt="" class="navbar-logo">
+    <img src="./legend-family-icon.png" alt="" class="navbar-logo light-content">
+    <img src="./legend-family-icon.png" alt="" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">LeGeND Dynasty</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -290,8 +305,9 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -303,7 +319,7 @@ ul.task-list li input[type="checkbox"] {
         
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -319,7 +335,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Saturday, July 12, 2025 at 20:59+0000</p>
+      <p class="date">Monday, November 30, 2026 at 14:52+0000</p>
     </div>
   </div>
   
@@ -334,24 +350,24 @@ ul.task-list li input[type="checkbox"] {
 <div class="column-screen-inset">
 <div class="cell">
 <div class="cell-output-display">
-<div id="jbwlxwsnab" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="gjzpkqtctr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <style>@import url("https://fonts.googleapis.com/css2?family=Martel+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-#jbwlxwsnab table {
+#gjzpkqtctr table {
   font-family: 'Martel Sans', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#jbwlxwsnab thead, #jbwlxwsnab tbody, #jbwlxwsnab tfoot, #jbwlxwsnab tr, #jbwlxwsnab td, #jbwlxwsnab th {
+#gjzpkqtctr thead, #gjzpkqtctr tbody, #gjzpkqtctr tfoot, #gjzpkqtctr tr, #gjzpkqtctr td, #gjzpkqtctr th {
   border-style: none;
 }
 
-#jbwlxwsnab p {
+#gjzpkqtctr p {
   margin: 0;
   padding: 0;
 }
 
-#jbwlxwsnab .gt_table {
+#gjzpkqtctr .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -377,12 +393,12 @@ ul.task-list li input[type="checkbox"] {
   border-left-color: #D3D3D3;
 }
 
-#jbwlxwsnab .gt_caption {
+#gjzpkqtctr .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#jbwlxwsnab .gt_title {
+#gjzpkqtctr .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -394,7 +410,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-width: 0;
 }
 
-#jbwlxwsnab .gt_subtitle {
+#gjzpkqtctr .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -406,7 +422,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-width: 0;
 }
 
-#jbwlxwsnab .gt_heading {
+#gjzpkqtctr .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -418,13 +434,13 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#jbwlxwsnab .gt_bottom_border {
+#gjzpkqtctr .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#jbwlxwsnab .gt_col_headings {
+#gjzpkqtctr .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -439,7 +455,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#jbwlxwsnab .gt_col_heading {
+#gjzpkqtctr .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -459,7 +475,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#jbwlxwsnab .gt_column_spanner_outer {
+#gjzpkqtctr .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -471,15 +487,15 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 4px;
 }
 
-#jbwlxwsnab .gt_column_spanner_outer:first-child {
+#gjzpkqtctr .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#jbwlxwsnab .gt_column_spanner_outer:last-child {
+#gjzpkqtctr .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#jbwlxwsnab .gt_column_spanner {
+#gjzpkqtctr .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -491,11 +507,11 @@ ul.task-list li input[type="checkbox"] {
   width: 100%;
 }
 
-#jbwlxwsnab .gt_spanner_row {
+#gjzpkqtctr .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#jbwlxwsnab .gt_group_heading {
+#gjzpkqtctr .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -521,7 +537,7 @@ ul.task-list li input[type="checkbox"] {
   text-align: left;
 }
 
-#jbwlxwsnab .gt_empty_group_heading {
+#gjzpkqtctr .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -536,15 +552,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 
-#jbwlxwsnab .gt_from_md > :first-child {
+#gjzpkqtctr .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#jbwlxwsnab .gt_from_md > :last-child {
+#gjzpkqtctr .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#jbwlxwsnab .gt_row {
+#gjzpkqtctr .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -563,7 +579,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#jbwlxwsnab .gt_stub {
+#gjzpkqtctr .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -576,7 +592,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#jbwlxwsnab .gt_stub_row_group {
+#gjzpkqtctr .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -590,15 +606,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: top;
 }
 
-#jbwlxwsnab .gt_row_group_first td {
+#gjzpkqtctr .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#jbwlxwsnab .gt_row_group_first th {
+#gjzpkqtctr .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#jbwlxwsnab .gt_summary_row {
+#gjzpkqtctr .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -608,16 +624,16 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#jbwlxwsnab .gt_first_summary_row {
+#gjzpkqtctr .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#jbwlxwsnab .gt_first_summary_row.thick {
+#gjzpkqtctr .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#jbwlxwsnab .gt_last_summary_row {
+#gjzpkqtctr .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -627,7 +643,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#jbwlxwsnab .gt_grand_summary_row {
+#gjzpkqtctr .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -637,7 +653,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#jbwlxwsnab .gt_first_grand_summary_row {
+#gjzpkqtctr .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -647,7 +663,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-color: #D3D3D3;
 }
 
-#jbwlxwsnab .gt_last_grand_summary_row_top {
+#gjzpkqtctr .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -657,11 +673,11 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#jbwlxwsnab .gt_striped {
+#gjzpkqtctr .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#jbwlxwsnab .gt_table_body {
+#gjzpkqtctr .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -670,7 +686,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#jbwlxwsnab .gt_footnotes {
+#gjzpkqtctr .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -684,7 +700,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#jbwlxwsnab .gt_footnote {
+#gjzpkqtctr .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -693,7 +709,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#jbwlxwsnab .gt_sourcenotes {
+#gjzpkqtctr .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -707,7 +723,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#jbwlxwsnab .gt_sourcenote {
+#gjzpkqtctr .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -715,99 +731,107 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#jbwlxwsnab .gt_left {
+#gjzpkqtctr .gt_left {
   text-align: left;
 }
 
-#jbwlxwsnab .gt_center {
+#gjzpkqtctr .gt_center {
   text-align: center;
 }
 
-#jbwlxwsnab .gt_right {
+#gjzpkqtctr .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#jbwlxwsnab .gt_font_normal {
+#gjzpkqtctr .gt_font_normal {
   font-weight: normal;
 }
 
-#jbwlxwsnab .gt_font_bold {
+#gjzpkqtctr .gt_font_bold {
   font-weight: bold;
 }
 
-#jbwlxwsnab .gt_font_italic {
+#gjzpkqtctr .gt_font_italic {
   font-style: italic;
 }
 
-#jbwlxwsnab .gt_super {
+#gjzpkqtctr .gt_super {
   font-size: 65%;
 }
 
-#jbwlxwsnab .gt_footnote_marks {
+#gjzpkqtctr .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#jbwlxwsnab .gt_asterisk {
+#gjzpkqtctr .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#jbwlxwsnab .gt_indent_1 {
+#gjzpkqtctr .gt_indent_1 {
   text-indent: 5px;
 }
 
-#jbwlxwsnab .gt_indent_2 {
+#gjzpkqtctr .gt_indent_2 {
   text-indent: 10px;
 }
 
-#jbwlxwsnab .gt_indent_3 {
+#gjzpkqtctr .gt_indent_3 {
   text-indent: 15px;
 }
 
-#jbwlxwsnab .gt_indent_4 {
+#gjzpkqtctr .gt_indent_4 {
   text-indent: 20px;
 }
 
-#jbwlxwsnab .gt_indent_5 {
+#gjzpkqtctr .gt_indent_5 {
   text-indent: 25px;
 }
 
-#jbwlxwsnab .katex-display {
+#gjzpkqtctr .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#jbwlxwsnab div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#gjzpkqtctr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
 
-<table class="gt_table caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <colgroup>
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 4%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
 </colgroup>
 <thead>
 <tr class="gt_col_headings gt_spanner_row header">
@@ -821,14 +845,14 @@ Player
 Donations
 </div></th>
 <th rowspan="2" id="war_day_wins" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">CW1 Wins</th>
-<th colspan="6" id="Card Levels" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
+<th colspan="6" id="Card-Levels" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
 Card Levels
 </div></th>
-<th colspan="3" id="War" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
+<th colspan="7" id="War" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
 War
 </div></th>
 <th rowspan="2" id="activity" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Activity</th>
-<th colspan="2" id="Decks Used" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
+<th colspan="6" id="Decks-Used" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
 Decks Used
 </div></th>
 <th rowspan="2" id="rating" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Rating</th>
@@ -844,656 +868,1446 @@ Decks Used
 <th id="gold" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">G</th>
 <th id="silver" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">S</th>
 <th id="bronze" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">B</th>
-<th id="fame_122-1" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">122-1</th>
+<th id="fame_138-01" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">138-01</th>
+<th id="fame_138-02" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">138-02</th>
+<th id="fame_138-03" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">138-03</th>
+<th id="fame_138-04" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">138-04</th>
+<th id="fame_138-5" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">138-5</th>
 <th id="total_fame" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Tot.</th>
 <th id="avg_fame" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Avg.</th>
-<th id="decks_used_122-1" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">122-1</th>
+<th id="decks_used_138-01" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">138-01</th>
+<th id="decks_used_138-02" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">138-02</th>
+<th id="decks_used_138-03" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">138-03</th>
+<th id="decks_used_138-04" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">138-04</th>
+<th id="decks_used_138-5" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">138-5</th>
 <th id="total_decks_used" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Tot.</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_left" headers="name">Rob E</td>
-<td class="gt_row gt_left" headers="tag">#89U82VQ0R</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">2h 25m</td>
+<td class="gt_row gt_left" headers="name">Vlone</td>
+<td class="gt_row gt_left" headers="tag">#PJGJCGQC9</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">8h 56m</td>
 <td class="gt_row gt_left" headers="role">elder</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">10000</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #B7E1CD; color: #000000">278</td>
-<td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">263</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #7685C4; color: #FFFFFF">79</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="fame_122-1">1,800</td>
-<td class="gt_row gt_right" headers="total_fame">1,800</td>
-<td class="gt_row gt_right" headers="avg_fame">1,800</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">150%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #A2D6F9; color: #000000">1,800</td>
-<td class="gt_row gt_right" headers="total_decks_used">1,800</td>
-<td class="gt_row gt_right" headers="rating">100,650</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">14000</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #F1F9F5; color: #000000">40</td>
+<td class="gt_row gt_right" headers="donations_received">40</td>
+<td class="gt_row gt_right" headers="war_day_wins">2</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF2E7; color: #000000">26</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #D1C7E6; color: #000000">45</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFE785; color: #000000">66</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #A6A6A6; color: #000000">94</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="fame_138-01">1,700</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">800</td>
+<td class="gt_row gt_right" headers="fame_138-04">1,600</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">4,100</td>
+<td class="gt_row gt_right" headers="avg_fame">820</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">192%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #C1E3FB; color: #000000">11</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #E4F2FD; color: #000000">5</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #D8EDFD; color: #000000">7</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">23</td>
+<td class="gt_row gt_right" headers="rating">5,897</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="name">Tor</td>
-<td class="gt_row gt_left" headers="tag">#2YPC0CCJV</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">8h 38m</td>
-<td class="gt_row gt_left" headers="role">elder</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">9327</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #DCF0E6; color: #000000">98</td>
-<td class="gt_row gt_right" headers="donations_received">400</td>
-<td class="gt_row gt_right" headers="war_day_wins">98</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #F8F8FC; color: #000000">4</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FDDEC0; color: #000000">69</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #AA9BD2; color: #000000">82</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #F6DB35; color: #000000">102</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">117</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">117</td>
-<td class="gt_row gt_right" headers="fame_122-1">1,000</td>
-<td class="gt_row gt_right" headers="total_fame">1,000</td>
-<td class="gt_row gt_right" headers="avg_fame">1,000</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">139%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #A2D6F9; color: #000000">1,000</td>
-<td class="gt_row gt_right" headers="total_decks_used">1,000</td>
-<td class="gt_row gt_right" headers="rating">55,701</td>
+<td class="gt_row gt_left" headers="name">Rob E</td>
+<td class="gt_row gt_left" headers="tag">#89U82VQ0R</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">3h 31m</td>
+<td class="gt_row gt_left" headers="role">coLeader</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">14000</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #EEF8F3; color: #000000">48</td>
+<td class="gt_row gt_right" headers="donations_received">10</td>
+<td class="gt_row gt_right" headers="war_day_wins">263</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="fame_138-01">2,500</td>
+<td class="gt_row gt_right" headers="fame_138-02">2,500</td>
+<td class="gt_row gt_right" headers="fame_138-03">2,500</td>
+<td class="gt_row gt_right" headers="fame_138-04">2,500</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">10,000</td>
+<td class="gt_row gt_right" headers="avg_fame">2,000</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">191%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">64</td>
+<td class="gt_row gt_right" headers="rating">10,245</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="name">Ptlnd</td>
-<td class="gt_row gt_left" headers="tag">#802YJU8CU</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">18m</td>
-<td class="gt_row gt_left" headers="role">elder</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">9590</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #B7E1CD; color: #000000">226</td>
-<td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">203</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #BCC1E2; color: #000000">39</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FBD5AF; color: #000000">88</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #A08FCC; color: #FFFFFF">92</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #F8DE48; color: #000000">95</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #A3A3A3; color: #FFFFFF">98</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #8A6B1A; color: #FFFFFF">101</td>
-<td class="gt_row gt_right" headers="fame_122-1">1,300</td>
-<td class="gt_row gt_right" headers="total_fame">1,300</td>
-<td class="gt_row gt_right" headers="avg_fame">1,300</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">131%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #A2D6F9; color: #000000">1,300</td>
-<td class="gt_row gt_right" headers="total_decks_used">1,300</td>
-<td class="gt_row gt_right" headers="rating">73,792</td>
+<td class="gt_row gt_left" headers="name">⚡X.MAN⚡</td>
+<td class="gt_row gt_left" headers="tag">#229GLRLG9</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">3h 37m</td>
+<td class="gt_row gt_left" headers="role">coLeader</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">14000</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #F1F9F5; color: #000000">38</td>
+<td class="gt_row gt_right" headers="donations_received">20</td>
+<td class="gt_row gt_right" headers="war_day_wins">31</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF2E7; color: #000000">26</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #D8D0EA; color: #000000">38</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FCE267; color: #000000">81</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #A7A7A7; color: #000000">93</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #7F6000; color: #FFFFFF">109</td>
+<td class="gt_row gt_right" headers="fame_138-01">2,300</td>
+<td class="gt_row gt_right" headers="fame_138-02">2,450</td>
+<td class="gt_row gt_right" headers="fame_138-03">3,300</td>
+<td class="gt_row gt_right" headers="fame_138-04">2,550</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">10,600</td>
+<td class="gt_row gt_right" headers="avg_fame">2,120</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">190%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #A8D9F9; color: #000000">15</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">63</td>
+<td class="gt_row gt_right" headers="rating">9,280</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="name">Stephen Hawking</td>
 <td class="gt_row gt_left" headers="tag">#2QPLG08U</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">21m</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">11h 42m</td>
 <td class="gt_row gt_left" headers="role">elder</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">9159</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #C0E5D3; color: #000000">176</td>
-<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">14000</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #F5FBF8; color: #000000">28</td>
+<td class="gt_row gt_right" headers="donations_received">40</td>
 <td class="gt_row gt_right" headers="war_day_wins">25</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #BCC1E2; color: #000000">39</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">114</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">120</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">120</td>
-<td class="gt_row gt_right" headers="fame_122-1">500</td>
-<td class="gt_row gt_right" headers="total_fame">500</td>
-<td class="gt_row gt_right" headers="avg_fame">500</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">111%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #A2D6F9; color: #000000">500</td>
-<td class="gt_row gt_right" headers="total_decks_used">500</td>
-<td class="gt_row gt_right" headers="rating">32,613</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FEE4CC; color: #000000">56</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">111</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">800</td>
+<td class="gt_row gt_right" headers="fame_138-03">800</td>
+<td class="gt_row gt_right" headers="fame_138-04">600</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">2,200</td>
+<td class="gt_row gt_right" headers="avg_fame">440</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">190%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #E9F5FE; color: #000000">4</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #E9F5FE; color: #000000">4</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #EFF7FE; color: #000000">3</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">11</td>
+<td class="gt_row gt_right" headers="rating">5,700</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="name">Mighty M</td>
-<td class="gt_row gt_left" headers="tag">#8QVQJJ99G</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">2h 5m</td>
+<td class="gt_row gt_left" headers="name">Ethan A.</td>
+<td class="gt_row gt_left" headers="tag">#80LUGQC9G</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">10h 28m</td>
 <td class="gt_row gt_left" headers="role">elder</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">9208</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #DBF0E6; color: #000000">100</td>
-<td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">138</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #CFD2EA; color: #000000">28</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">110</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">118</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="fame_122-1">1,600</td>
-<td class="gt_row gt_right" headers="total_fame">1,600</td>
-<td class="gt_row gt_right" headers="avg_fame">1,600</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #B9E2CE; color: #000000">97%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #A2D6F9; color: #000000">1,600</td>
-<td class="gt_row gt_right" headers="total_decks_used">1,600</td>
-<td class="gt_row gt_right" headers="rating">87,496</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="name">Ribal</td>
-<td class="gt_row gt_left" headers="tag">#2908VQ08</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">8h 30m</td>
-<td class="gt_row gt_left" headers="role">elder</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">9254</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #E5F4ED; color: #000000">72</td>
-<td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">199</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #BCC1E2; color: #000000">39</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #F9CC9E; color: #000000">107</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">116</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="fame_122-1">1,350</td>
-<td class="gt_row gt_right" headers="total_fame">1,350</td>
-<td class="gt_row gt_right" headers="avg_fame">1,350</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #BCE3D1; color: #000000">93%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #A2D6F9; color: #000000">1,350</td>
-<td class="gt_row gt_right" headers="total_decks_used">1,350</td>
-<td class="gt_row gt_right" headers="rating">74,368</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="name">Piraka9011</td>
-<td class="gt_row gt_left" headers="tag">#9GQRJVV</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">1d 1h</td>
-<td class="gt_row gt_left" headers="role">elder</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #BFE4D2; color: #000000">8578</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #EBF7F1; color: #000000">56</td>
-<td class="gt_row gt_right" headers="donations_received">160</td>
-<td class="gt_row gt_right" headers="war_day_wins">39</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #F3F4FA; color: #000000">7</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFEEDF; color: #000000">35</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #C1B5DE; color: #000000">60</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #F4D91B; color: #000000">109</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">118</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="fame_122-1">500</td>
-<td class="gt_row gt_right" headers="total_fame">500</td>
-<td class="gt_row gt_right" headers="avg_fame">500</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #BEE4D1; color: #000000">91%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #A2D6F9; color: #000000">500</td>
-<td class="gt_row gt_right" headers="total_decks_used">500</td>
-<td class="gt_row gt_right" headers="rating">29,937</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="name">Timbo_II</td>
-<td class="gt_row gt_left" headers="tag">#JJPQ9C9RP</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">2h 40m</td>
-<td class="gt_row gt_left" headers="role">coLeader</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #DDF1E7; color: #000000">6876</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #C6E7D7; color: #000000">158</td>
-<td class="gt_row gt_right" headers="donations_received">320</td>
-<td class="gt_row gt_right" headers="war_day_wins">0</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #F0F0F8; color: #000000">9</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF2E6; color: #000000">27</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #D0C6E6; color: #000000">46</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFE889; color: #000000">64</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #9A9A9A; color: #FFFFFF">108</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">116</td>
-<td class="gt_row gt_right" headers="fame_122-1">1,950</td>
-<td class="gt_row gt_right" headers="total_fame">1,950</td>
-<td class="gt_row gt_right" headers="avg_fame">1,950</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #BEE4D1; color: #000000">91%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #A2D6F9; color: #000000">1,950</td>
-<td class="gt_row gt_right" headers="total_decks_used">1,950</td>
-<td class="gt_row gt_right" headers="rating">104,850</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="name">Lucky Doog</td>
-<td class="gt_row gt_left" headers="tag">#PUUQ08JG</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">1h 47m</td>
-<td class="gt_row gt_left" headers="role">leader</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #C6E7D7; color: #000000">8190</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #C0E5D3; color: #000000">176</td>
-<td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">85</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #DDDFF0; color: #000000">20</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #F9CC9F; color: #000000">106</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">120</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">120</td>
-<td class="gt_row gt_right" headers="fame_122-1">1,800</td>
-<td class="gt_row gt_right" headers="total_fame">1,800</td>
-<td class="gt_row gt_right" headers="avg_fame">1,800</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #BEE4D2; color: #000000">91%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #A2D6F9; color: #000000">1,800</td>
-<td class="gt_row gt_right" headers="total_decks_used">1,800</td>
-<td class="gt_row gt_right" headers="rating">98,794</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="name">Gunner</td>
-<td class="gt_row gt_left" headers="tag">#2J0RC0JC</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">1d 4h</td>
-<td class="gt_row gt_left" headers="role">elder</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #BBE3D0; color: #000000">8769</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #EEF8F3; color: #000000">48</td>
-<td class="gt_row gt_right" headers="donations_received">120</td>
-<td class="gt_row gt_right" headers="war_day_wins">195</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #E4E5F3; color: #000000">16</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FEE4CC; color: #000000">55</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #A899D1; color: #FFFFFF">84</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">115</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="fame_122-1">1,300</td>
-<td class="gt_row gt_right" headers="total_fame">1,300</td>
-<td class="gt_row gt_right" headers="avg_fame">1,300</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #BFE4D2; color: #000000">90%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #A2D6F9; color: #000000">1,300</td>
-<td class="gt_row gt_right" headers="total_decks_used">1,300</td>
-<td class="gt_row gt_right" headers="rating">70,875</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="name">shadowman</td>
-<td class="gt_row gt_left" headers="tag">#RQQJQLR2</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">3d 9h</td>
-<td class="gt_row gt_left" headers="role">member</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #BBE3CF; color: #000000">8798</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #DEF1E8; color: #000000">92</td>
-<td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">64</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #FAFAFD; color: #000000">3</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF1E4; color: #000000">29</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #D5CCE9; color: #000000">41</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFECA1; color: #000000">51</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #C2C2C2; color: #000000">64</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #A18344; color: #FFFFFF">83</td>
-<td class="gt_row gt_right" headers="fame_122-1">0</td>
-<td class="gt_row gt_right" headers="total_fame">0</td>
-<td class="gt_row gt_right" headers="avg_fame">0</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #C1E5D3; color: #000000">87%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="total_decks_used">0</td>
-<td class="gt_row gt_right" headers="rating">5,383</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="name">DOM6CI</td>
-<td class="gt_row gt_left" headers="tag">#UR2V9P2PR</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">3h 20m</td>
-<td class="gt_row gt_left" headers="role">member</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #DBF0E5; color: #000000">7030</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #F8FCFA; color: #000000">20</td>
-<td class="gt_row gt_right" headers="donations_received">440</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">14000</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FBFEFC; color: #000000">10</td>
+<td class="gt_row gt_right" headers="donations_received">40</td>
 <td class="gt_row gt_right" headers="war_day_wins">0</td>
 <td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #FCFBFD; color: #000000">3</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFAE7; color: #000000">13</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #D4D4D4; color: #000000">45</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #907127; color: #FFFFFF">96</td>
-<td class="gt_row gt_right" headers="fame_122-1">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF8F2; color: #000000">14</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #E7E2F2; color: #000000">23</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF5CF; color: #000000">26</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #D8D8D8; color: #000000">41</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #C3AB80; color: #000000">55</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
 <td class="gt_row gt_right" headers="total_fame">0</td>
 <td class="gt_row gt_right" headers="avg_fame">0</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #C6E7D8; color: #000000">79%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">186%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
 <td class="gt_row gt_right" headers="total_decks_used">0</td>
-<td class="gt_row gt_right" headers="rating">2,857</td>
+<td class="gt_row gt_right" headers="rating">3,768</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">Mighty M</td>
+<td class="gt_row gt_left" headers="tag">#8QVQJJ99G</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">25m</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">13890</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #F8FCFA; color: #000000">20</td>
+<td class="gt_row gt_right" headers="donations_received">40</td>
+<td class="gt_row gt_right" headers="war_day_wins">138</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FDDCBC; color: #000000">73</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">114</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="fame_138-01">2,200</td>
+<td class="gt_row gt_right" headers="fame_138-02">2,400</td>
+<td class="gt_row gt_right" headers="fame_138-03">1,500</td>
+<td class="gt_row gt_right" headers="fame_138-04">2,900</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">9,000</td>
+<td class="gt_row gt_right" headers="avg_fame">1,800</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">186%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #BBE0FB; color: #000000">12</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">60</td>
+<td class="gt_row gt_right" headers="rating">9,197</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">Ptlnd</td>
+<td class="gt_row gt_left" headers="tag">#802YJU8CU</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">14h 3m</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">14000</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #F8FCFA; color: #000000">20</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">203</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FEE6CF; color: #000000">52</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #A08FCC; color: #FFFFFF">92</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #F5DA24; color: #000000">107</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">111</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">111</td>
+<td class="gt_row gt_right" headers="fame_138-01">1,800</td>
+<td class="gt_row gt_right" headers="fame_138-02">2,400</td>
+<td class="gt_row gt_right" headers="fame_138-03">2,350</td>
+<td class="gt_row gt_right" headers="fame_138-04">2,850</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">9,400</td>
+<td class="gt_row gt_right" headers="avg_fame">1,880</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">184%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #C1E3FB; color: #000000">11</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">59</td>
+<td class="gt_row gt_right" headers="rating">9,072</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">☆TYTAN☆</td>
+<td class="gt_row gt_left" headers="tag">#92GVCJPLL</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">19m</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">14000</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">26</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF3E9; color: #000000">24</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #D1C7E6; color: #000000">45</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFE785; color: #000000">66</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #B0B0B0; color: #000000">83</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #8B6C1D; color: #FFFFFF">100</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">180%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">4,173</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">crosby</td>
+<td class="gt_row gt_left" headers="tag">#8VG8YLC</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">1h 10m</td>
+<td class="gt_row gt_left" headers="role">coLeader</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">14000</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">7</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF8F1; color: #000000">15</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #E5E0F1; color: #000000">25</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFEEA9; color: #000000">47</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #B9B9B9; color: #000000">74</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #93742B; color: #FFFFFF">94</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">875</td>
+<td class="gt_row gt_right" headers="fame_138-04">975</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">1,850</td>
+<td class="gt_row gt_right" headers="avg_fame">370</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">180%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #CDE8FC; color: #000000">9</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #DEEFFD; color: #000000">6</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">15</td>
+<td class="gt_row gt_right" headers="rating">4,351</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">Nano</td>
+<td class="gt_row gt_left" headers="tag">#Q0G22QU0U</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">9h 35m</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">14000</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF7F0; color: #000000">16</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #E5E0F1; color: #000000">25</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFEFAE; color: #000000">44</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #BCBCBC; color: #000000">70</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #907127; color: #FFFFFF">96</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">180%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">3,916</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">Zaner</td>
+<td class="gt_row gt_left" headers="tag">#PQUL8YRUR</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">21h 22m</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">14000</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFAF6; color: #000000">10</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #E9E5F4; color: #000000">21</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF4CA; color: #000000">29</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #D3D3D3; color: #000000">46</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #B19560; color: #FFFFFF">70</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">400</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">400</td>
+<td class="gt_row gt_right" headers="avg_fame">80</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">180%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #F4FAFE; color: #000000">2</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">2</td>
+<td class="gt_row gt_right" headers="rating">3,758</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">shadowman</td>
+<td class="gt_row gt_left" headers="tag">#RQQJQLR2</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">1d 4h</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">14000</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">64</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF4EA; color: #000000">23</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #DBD3EC; color: #000000">35</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFECA1; color: #000000">51</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #C9C9C9; color: #000000">56</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #BCA273; color: #000000">61</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">180%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">3,964</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">Gunner</td>
+<td class="gt_row gt_left" headers="tag">#2J0RC0JC</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">1d 11h</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">14000</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">195</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFEBD9; color: #000000">41</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #CFC5E5; color: #000000">47</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FCE265; color: #000000">82</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">122</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">122</td>
+<td class="gt_row gt_right" headers="fame_138-01">500</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">700</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">1,200</td>
+<td class="gt_row gt_right" headers="avg_fame">240</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">180%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #E9F5FE; color: #000000">4</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #E9F5FE; color: #000000">4</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">8</td>
+<td class="gt_row gt_right" headers="rating">4,897</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">Lucky Doog</td>
+<td class="gt_row gt_left" headers="tag">#PUUQ08JG</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">35m</td>
+<td class="gt_row gt_left" headers="role">leader</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">13084</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #EDF8F2; color: #000000">50</td>
+<td class="gt_row gt_right" headers="donations_received">30</td>
+<td class="gt_row gt_right" headers="war_day_wins">85</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFEAD7; color: #000000">43</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #A393CE; color: #FFFFFF">89</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">120</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">122</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">122</td>
+<td class="gt_row gt_right" headers="fame_138-01">1,400</td>
+<td class="gt_row gt_right" headers="fame_138-02">2,600</td>
+<td class="gt_row gt_right" headers="fame_138-03">2,400</td>
+<td class="gt_row gt_right" headers="fame_138-04">2,500</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">8,900</td>
+<td class="gt_row gt_right" headers="avg_fame">1,780</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">173%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #C1E3FB; color: #000000">11</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #A8D9F9; color: #000000">15</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">58</td>
+<td class="gt_row gt_right" headers="rating">9,393</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">Timbo_II</td>
+<td class="gt_row gt_left" headers="tag">#JJPQ9C9RP</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">1d 13h</td>
+<td class="gt_row gt_left" headers="role">coLeader</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">13620</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF0E3; color: #000000">30</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #D5CCE9; color: #000000">41</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFE781; color: #000000">68</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #AFAFAF; color: #000000">85</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">121</td>
+<td class="gt_row gt_right" headers="fame_138-01">1,600</td>
+<td class="gt_row gt_right" headers="fame_138-02">1,200</td>
+<td class="gt_row gt_right" headers="fame_138-03">2,650</td>
+<td class="gt_row gt_right" headers="fame_138-04">1,050</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">6,500</td>
+<td class="gt_row gt_right" headers="avg_fame">1,300</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">172%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D3EAFC; color: #000000">8</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D3EAFC; color: #000000">8</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #D3EAFC; color: #000000">8</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">40</td>
+<td class="gt_row gt_right" headers="rating">6,608</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">SumeetD</td>
+<td class="gt_row gt_left" headers="tag">#V2CPJ0LP</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">1d 2h</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">13601</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">12</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF8F2; color: #000000">14</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #ECE8F5; color: #000000">18</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF6D5; color: #000000">23</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #E1E1E1; color: #000000">31</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #D3C09F; color: #000000">41</td>
+<td class="gt_row gt_right" headers="fame_138-01">1,800</td>
+<td class="gt_row gt_right" headers="fame_138-02">1,200</td>
+<td class="gt_row gt_right" headers="fame_138-03">2,000</td>
+<td class="gt_row gt_right" headers="fame_138-04">1,300</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">6,300</td>
+<td class="gt_row gt_right" headers="avg_fame">1,260</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">171%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #CDE8FC; color: #000000">9</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #A8D9F9; color: #000000">15</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #C7E5FB; color: #000000">10</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">50</td>
+<td class="gt_row gt_right" headers="rating">6,582</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="name">Alfredo</td>
 <td class="gt_row gt_left" headers="tag">#2VJLYC8J</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">1m</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">11h 9m</td>
 <td class="gt_row gt_left" headers="role">elder</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #D6EEE2; color: #000000">7269</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #BEE4D2; color: #000000">180</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">13285</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #F5FBF8; color: #000000">28</td>
 <td class="gt_row gt_right" headers="donations_received">0</td>
 <td class="gt_row gt_right" headers="war_day_wins">216</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #6F80C1; color: #FFFFFF">83</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">120</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">120</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">120</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FBD3AB; color: #000000">92</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">115</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">123</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">850</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">850</td>
+<td class="gt_row gt_right" headers="avg_fame">170</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">170%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D3EAFC; color: #000000">8</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">8</td>
+<td class="gt_row gt_right" headers="rating">5,626</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">Ribal</td>
+<td class="gt_row gt_left" headers="tag">#2908VQ08</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">2d 4h</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">13503</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">199</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFECDA; color: #000000">40</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #AB9CD3; color: #000000">81</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">119</td>
 <td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">120</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">120</td>
-<td class="gt_row gt_right" headers="fame_122-1">450</td>
-<td class="gt_row gt_right" headers="total_fame">450</td>
-<td class="gt_row gt_right" headers="avg_fame">450</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #CBEADB; color: #000000">72%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #A2D6F9; color: #000000">450</td>
-<td class="gt_row gt_right" headers="total_decks_used">450</td>
-<td class="gt_row gt_right" headers="rating">30,365</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">121</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">—</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">169%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">4,775</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">aarmuk</td>
+<td class="gt_row gt_left" headers="tag">#VPRYVL0Q2</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">10h 27m</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">13322</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF9F4; color: #000000">12</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #E2DCF0; color: #000000">28</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFE990; color: #000000">60</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #A6A6A6; color: #000000">94</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">117</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">165%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">4,149</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">nofipm yt</td>
+<td class="gt_row gt_left" headers="tag">#G82RCYR</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">8h 22m</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">13093</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF9F3; color: #000000">13</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #E5E0F1; color: #000000">25</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFEEA7; color: #000000">48</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #AEAEAE; color: #000000">86</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">112</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">650</td>
+<td class="gt_row gt_right" headers="fame_138-04">200</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">850</td>
+<td class="gt_row gt_right" headers="avg_fame">170</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">161%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #E9F5FE; color: #000000">4</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FAFCFF; color: #000000">1</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">5</td>
+<td class="gt_row gt_right" headers="rating">4,213</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">Timx319</td>
+<td class="gt_row gt_left" headers="tag">#2QYRVYV8L</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">11d 11h</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">13030</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">23</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFBF8; color: #000000">8</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #F2EFF8; color: #000000">13</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF8DC; color: #000000">19</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #EAEAEA; color: #000000">22</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #DAC9AD; color: #000000">35</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">159%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">3,499</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">Piraka9011</td>
+<td class="gt_row gt_left" headers="tag">#9GQRJVV</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">1d 19h</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">12644</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">39</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF9F4; color: #000000">12</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #E1DBEF; color: #000000">29</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFEDA3; color: #000000">50</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #ADADAD; color: #000000">87</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">119</td>
+<td class="gt_row gt_right" headers="fame_138-01">900</td>
+<td class="gt_row gt_right" headers="fame_138-02">650</td>
+<td class="gt_row gt_right" headers="fame_138-03">500</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">2,050</td>
+<td class="gt_row gt_right" headers="avg_fame">410</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">151%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D3EAFC; color: #000000">8</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #E9F5FE; color: #000000">4</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #E9F5FE; color: #000000">4</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">16</td>
+<td class="gt_row gt_right" headers="rating">4,440</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">jamesie poo</td>
+<td class="gt_row gt_left" headers="tag">#JLVVYPV</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">1d 20h</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">12500</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">6</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFBF8; color: #000000">8</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #F1EDF7; color: #000000">14</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF6D5; color: #000000">23</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #D9D9D9; color: #000000">39</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #9F8241; color: #FFFFFF">84</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">148%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">3,485</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">Dyhto</td>
+<td class="gt_row gt_left" headers="tag">#PRR09L8R</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">5d 6h</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">12327</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">14</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFCF8; color: #000000">7</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #F3F0F8; color: #000000">12</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF5CF; color: #000000">26</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #DDDDDD; color: #000000">35</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #CBB590; color: #000000">48</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">144%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">3,612</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">EvanBoss66</td>
+<td class="gt_row gt_left" headers="tag">#80Q02J8R0</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">18d 10h</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">12265</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFBF8; color: #000000">8</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #F1EDF7; color: #000000">14</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF5CC; color: #000000">28</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #D3D3D3; color: #000000">46</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #B89E6C; color: #FFFFFF">64</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">143%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">3,686</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="name">JUNIOR</td>
 <td class="gt_row gt_left" headers="tag">#920PYPRJ</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">5m</td>
-<td class="gt_row gt_left" headers="role">member</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #BFE4D2; color: #000000">8560</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">2d 3h</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">12169</td>
 <td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
 <td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">0</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #F6F7FB; color: #000000">5</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF7EF; color: #000000">17</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #EAE6F4; color: #000000">20</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FCE369; color: #000000">80</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">119</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">120</td>
-<td class="gt_row gt_right" headers="fame_122-1">0</td>
-<td class="gt_row gt_right" headers="total_fame">0</td>
-<td class="gt_row gt_right" headers="avg_fame">0</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D1ECDF; color: #000000">63%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="total_decks_used">0</td>
-<td class="gt_row gt_right" headers="rating">4,523</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="name">tokyo</td>
-<td class="gt_row gt_left" headers="tag">#L989QP2YQ</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">2h 7m</td>
-<td class="gt_row gt_left" headers="role">member</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #D8EFE3; color: #000000">7201</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #D8EFE3; color: #000000">110</td>
-<td class="gt_row gt_right" headers="donations_received">40</td>
 <td class="gt_row gt_right" headers="war_day_wins">0</td>
 <td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFDFA; color: #000000">5</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #F6F4FA; color: #000000">9</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFF8DA; color: #000000">20</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #D0D0D0; color: #000000">49</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">111</td>
-<td class="gt_row gt_right" headers="fame_122-1">0</td>
-<td class="gt_row gt_right" headers="total_fame">0</td>
-<td class="gt_row gt_right" headers="avg_fame">0</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D4EDE1; color: #000000">60%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="total_decks_used">0</td>
-<td class="gt_row gt_right" headers="rating">5,025</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFAF6; color: #000000">10</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #E7E2F2; color: #000000">23</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFEFAE; color: #000000">44</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #A7A7A7; color: #000000">93</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">119</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">1,450</td>
+<td class="gt_row gt_right" headers="fame_138-03">550</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">2,000</td>
+<td class="gt_row gt_right" headers="avg_fame">400</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">141%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #C7E5FB; color: #000000">10</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #E9F5FE; color: #000000">4</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">14</td>
+<td class="gt_row gt_right" headers="rating">4,478</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">Lee Jandro</td>
+<td class="gt_row gt_left" headers="tag">#L89CYVJQP</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">10h 59m</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">11526</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #F1F9F5; color: #000000">38</td>
+<td class="gt_row gt_right" headers="donations_received">40</td>
+<td class="gt_row gt_right" headers="war_day_wins">3</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF5EC; color: #000000">20</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #E2DCF0; color: #000000">28</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFEC9E; color: #000000">53</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #BDBDBD; color: #000000">69</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #A78A4E; color: #FFFFFF">78</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">1,350</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">1,350</td>
+<td class="gt_row gt_right" headers="avg_fame">270</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">139%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D3EAFC; color: #000000">8</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">8</td>
+<td class="gt_row gt_right" headers="rating">4,789</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="name">sebañauxlx</td>
-<td class="gt_row gt_left" headers="tag">#PQR8LLQJU</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">21h 52m</td>
+<td class="gt_row gt_left" headers="name">Mini Golem</td>
+<td class="gt_row gt_left" headers="tag">#LQ92Y02G</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">22h 48m</td>
 <td class="gt_row gt_left" headers="role">member</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #CFEBDD; color: #000000">7684</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">11572</td>
 <td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
 <td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">4</td>
+<td class="gt_row gt_right" headers="war_day_wins">29</td>
 <td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
 <td class="gt_row gt_right" headers="maxed" style="background-color: #FFFCF9; color: #000000">6</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #E3DDF0; color: #000000">27</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FAE058; color: #000000">88</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">114</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">117</td>
-<td class="gt_row gt_right" headers="fame_122-1">0</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #F5F2FA; color: #000000">10</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF8DA; color: #000000">20</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #E4E4E4; color: #000000">28</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #C0A87C; color: #000000">57</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
 <td class="gt_row gt_right" headers="total_fame">0</td>
 <td class="gt_row gt_right" headers="avg_fame">0</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #DFF2E8; color: #000000">45%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">128%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
 <td class="gt_row gt_right" headers="total_decks_used">0</td>
-<td class="gt_row gt_right" headers="rating">4,445</td>
+<td class="gt_row gt_right" headers="rating">3,457</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="name">Havok</td>
-<td class="gt_row gt_left" headers="tag">#YYVL88CG</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">4h 52m</td>
-<td class="gt_row gt_left" headers="role">elder</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #D4EDE1; color: #000000">7421</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #FBFEFC; color: #000000">10</td>
+<td class="gt_row gt_left" headers="name">TIAGO BR</td>
+<td class="gt_row gt_left" headers="tag">#8U0GJ0L8</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">3h 7m</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">11365</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
 <td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">68</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #FDFDFE; color: #000000">1</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF8F1; color: #000000">15</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #DCD5EC; color: #000000">34</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFEEA9; color: #000000">47</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #B6B6B6; color: #000000">77</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #826307; color: #FFFFFF">107</td>
-<td class="gt_row gt_right" headers="fame_122-1">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">19</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFCF9; color: #000000">6</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #F1EDF7; color: #000000">14</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF8DE; color: #000000">18</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #E0E0E0; color: #000000">32</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #C9B28B; color: #000000">50</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
 <td class="gt_row gt_right" headers="total_fame">0</td>
 <td class="gt_row gt_right" headers="avg_fame">0</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #E2F3EA; color: #000000">41%</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">124%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
 <td class="gt_row gt_right" headers="total_decks_used">0</td>
-<td class="gt_row gt_right" headers="rating">4,128</td>
+<td class="gt_row gt_right" headers="rating">3,548</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="name">sontinice</td>
-<td class="gt_row gt_left" headers="tag">#2GRYJ2QV</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">108d 23h</td>
-<td class="gt_row gt_left" headers="role">elder</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #B7E1CD; color: #000000">9000</td>
+<td class="gt_row gt_left" headers="name">Heitor</td>
+<td class="gt_row gt_left" headers="tag">#UC0PR289G</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">1d 12h</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">11319</td>
 <td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
 <td class="gt_row gt_right" headers="donations_received">0</td>
 <td class="gt_row gt_right" headers="war_day_wins">0</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #DDDFF0; color: #000000">20</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FCD7B3; color: #000000">83</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #9C8BCA; color: #FFFFFF">96</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">113</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">116</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">116</td>
-<td class="gt_row gt_right" headers="fame_122-1">—</td>
-<td class="gt_row gt_right" headers="total_fame">—</td>
-<td class="gt_row gt_right" headers="avg_fame">—</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="total_decks_used">—</td>
-<td class="gt_row gt_right" headers="rating">—</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFEFC; color: #000000">3</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #F7F5FB; color: #000000">8</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFBEB; color: #000000">11</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #E9E9E9; color: #000000">23</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #C3AB80; color: #000000">55</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">123%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">3,371</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="name">christopher26</td>
-<td class="gt_row gt_left" headers="tag">#JYJQC88</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">237d 20h</td>
-<td class="gt_row gt_left" headers="role">coLeader</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #B7E1CD; color: #000000">9000</td>
+<td class="gt_row gt_left" headers="name">X.MAN2</td>
+<td class="gt_row gt_left" headers="tag">#CJYGQJVP2</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">3h 39m</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">10211</td>
 <td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">198</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #E4E5F3; color: #000000">16</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">114</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">116</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">116</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">116</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">116</td>
-<td class="gt_row gt_right" headers="fame_122-1">—</td>
-<td class="gt_row gt_right" headers="total_fame">—</td>
-<td class="gt_row gt_right" headers="avg_fame">—</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="total_decks_used">—</td>
-<td class="gt_row gt_right" headers="rating">—</td>
+<td class="gt_row gt_right" headers="donations_received">30</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #FCFBFD; color: #000000">3</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFDF8; color: #000000">4</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #F2F2F2; color: #000000">13</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #EAE0CF; color: #000000">20</td>
+<td class="gt_row gt_right" headers="fame_138-01">2,400</td>
+<td class="gt_row gt_right" headers="fame_138-02">2,550</td>
+<td class="gt_row gt_right" headers="fame_138-03">2,850</td>
+<td class="gt_row gt_right" headers="fame_138-04">2,050</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">9,850</td>
+<td class="gt_row gt_right" headers="avg_fame">1,970</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">102%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #A8D9F9; color: #000000">15</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #A8D9F9; color: #000000">15</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #A2D6F9; color: #000000">16</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #BBE0FB; color: #000000">12</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">58</td>
+<td class="gt_row gt_right" headers="rating">7,393</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="name">Pazzo</td>
-<td class="gt_row gt_left" headers="tag">#8JGJGR982</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">47d 3h</td>
-<td class="gt_row gt_left" headers="role">elder</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #BDE3D1; color: #000000">8677</td>
+<td class="gt_row gt_left" headers="name">klovn</td>
+<td class="gt_row gt_left" headers="tag">#8JYLPQUU</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">15d 5h</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">10215</td>
 <td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
 <td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">204</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #DBDDEF; color: #000000">21</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FCD6B1; color: #000000">86</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #A595CF; color: #FFFFFF">87</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FADF54; color: #000000">90</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #A6A6A6; color: #000000">94</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #886918; color: #FFFFFF">102</td>
-<td class="gt_row gt_right" headers="fame_122-1">—</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFEFD; color: #000000">2</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #F9F7FC; color: #000000">6</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF3C4; color: #000000">32</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #B9B9B9; color: #000000">74</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">112</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
 <td class="gt_row gt_right" headers="total_fame">0</td>
-<td class="gt_row gt_right" headers="avg_fame">—</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #B8E1CE; color: #000000">99%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
 <td class="gt_row gt_right" headers="total_decks_used">0</td>
-<td class="gt_row gt_right" headers="rating">—</td>
+<td class="gt_row gt_right" headers="rating">3,784</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="name">Hlavacekjr</td>
-<td class="gt_row gt_left" headers="tag">#2JCJ9J02</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">418d 1h</td>
-<td class="gt_row gt_left" headers="role">coLeader</td>
+<td class="gt_row gt_left" headers="name">OBIE_91</td>
+<td class="gt_row gt_left" headers="tag">#RJLLPYV9</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">2d 16h</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">9823</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">6</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFE; color: #000000">1</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #FAF9FC; color: #000000">5</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF8DA; color: #000000">20</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #D8D8D8; color: #000000">41</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #AB8E55; color: #FFFFFF">75</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #BEE4D2; color: #000000">90%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">3,511</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">poopinstank25</td>
+<td class="gt_row gt_left" headers="tag">#VR2RLCLJV</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">2d 20h</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">9060</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFEFD; color: #000000">2</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #FCFBFD; color: #000000">3</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFDF4; color: #000000">6</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #EFEFEF; color: #000000">16</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #CBB590; color: #000000">48</td>
+<td class="gt_row gt_right" headers="fame_138-01">0</td>
+<td class="gt_row gt_right" headers="fame_138-02">0</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #CAE9DA; color: #000000">74%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">3,292</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">Ethquake 2</td>
+<td class="gt_row gt_left" headers="tag">#GCUJV9GVY</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">6d 12h</td>
+<td class="gt_row gt_left" headers="role">member</td>
 <td class="gt_row gt_right" headers="trophies" style="background-color: #BFE4D2; color: #000000">8554</td>
 <td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
 <td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">230</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #ECEDF7; color: #000000">11</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FACEA2; color: #000000">102</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #8F7DC4; color: #FFFFFF">108</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">110</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">110</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">110</td>
-<td class="gt_row gt_right" headers="fame_122-1">—</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFD; color: #000000">1</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #FCFCFC; color: #000000">3</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #EFE7DB; color: #000000">15</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">0</td>
+<td class="gt_row gt_right" headers="fame_138-04">0</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">0</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D2ECDF; color: #000000">63%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">3,266</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">X.MAN3</td>
+<td class="gt_row gt_left" headers="tag">#CU2V2UQQG</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #FFFFFF; color: #000000">3h 40m</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">5006</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">30</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #FEFEFE; color: #000000">1</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FAF7F3; color: #000000">5</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">—</td>
+<td class="gt_row gt_right" headers="fame_138-04">2,100</td>
+<td class="gt_row gt_right" headers="fame_138-5">0</td>
+<td class="gt_row gt_right" headers="total_fame">2,100</td>
+<td class="gt_row gt_right" headers="avg_fame">1,050</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #FDFEFD; color: #000000">3%</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #BBE0FB; color: #000000">12</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="total_decks_used">12</td>
+<td class="gt_row gt_right" headers="rating">3,136</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">Joshy</td>
+<td class="gt_row gt_left" headers="tag">#298UUQUJ2</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">31d 21h</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">14000</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">39</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF8F1; color: #000000">15</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #EBE7F5; color: #000000">19</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF3C1; color: #000000">34</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #D8D8D8; color: #000000">40</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #C4AC82; color: #000000">54</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">—</td>
+<td class="gt_row gt_right" headers="fame_138-04">—</td>
+<td class="gt_row gt_right" headers="fame_138-5">—</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">—</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">—</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">Jey</td>
+<td class="gt_row gt_left" headers="tag">#YPRGP0YP</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">63d 0h</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">13178</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">10</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFF9F3; color: #000000">13</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #E6E1F2; color: #000000">24</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF0B6; color: #000000">40</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #C8C8C8; color: #000000">58</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #B39864; color: #FFFFFF">68</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">—</td>
+<td class="gt_row gt_right" headers="fame_138-04">—</td>
+<td class="gt_row gt_right" headers="fame_138-5">—</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">—</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">—</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">Boom Boom</td>
+<td class="gt_row gt_left" headers="tag">#298PQGYJ2</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">42d 21h</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">12763</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">25</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFBF7; color: #000000">9</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #F0ECF7; color: #000000">15</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF6D5; color: #000000">23</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #D8D8D8; color: #000000">40</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #C4AC82; color: #000000">54</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">—</td>
+<td class="gt_row gt_right" headers="fame_138-04">—</td>
+<td class="gt_row gt_right" headers="fame_138-5">—</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">—</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">—</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">Viccc.exe</td>
+<td class="gt_row gt_left" headers="tag">#PV20Q22RY</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">176d 10h</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">11697</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFE; color: #000000">1</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #F5F2FA; color: #000000">10</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFF7D7; color: #000000">22</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #E1E1E1; color: #000000">31</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #D6C4A6; color: #000000">38</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">—</td>
+<td class="gt_row gt_right" headers="fame_138-04">—</td>
+<td class="gt_row gt_right" headers="fame_138-5">—</td>
 <td class="gt_row gt_right" headers="total_fame">—</td>
 <td class="gt_row gt_right" headers="avg_fame">—</td>
 <td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #D48792; color: #FFFFFF">—</td>
 <td class="gt_row gt_right" headers="total_decks_used">—</td>
+<td class="gt_row gt_right" headers="rating">—</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">tom</td>
+<td class="gt_row gt_left" headers="tag">#LRGCYJGYC</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">39d 0h</td>
+<td class="gt_row gt_left" headers="role">elder</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">10785</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFCF9; color: #000000">6</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #F2EFF8; color: #000000">13</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFECA1; color: #000000">51</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #9D9D9D; color: #FFFFFF">104</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">120</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">—</td>
+<td class="gt_row gt_right" headers="fame_138-04">—</td>
+<td class="gt_row gt_right" headers="fame_138-5">—</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">—</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">—</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="name">xx_empirer_xx</td>
+<td class="gt_row gt_left" headers="tag">#8ULU8VCQ</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">33d 2h</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #FFFFFF; color: #000000">10178</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">56</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFE; color: #000000">1</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #F8F6FB; color: #000000">7</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFAE5; color: #000000">14</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #E3E3E3; color: #000000">29</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #B99F6F; color: #FFFFFF">63</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">—</td>
+<td class="gt_row gt_right" headers="fame_138-04">—</td>
+<td class="gt_row gt_right" headers="fame_138-5">—</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">—</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
+<td class="gt_row gt_right" headers="rating">—</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">TANMAY</td>
+<td class="gt_row gt_left" headers="tag">#92CJPJPCL</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">45d 9h</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #C0E5D3; color: #000000">8530</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">2</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFBEB; color: #000000">11</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #EEEEEE; color: #000000">17</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #E9DECD; color: #000000">21</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">—</td>
+<td class="gt_row gt_right" headers="fame_138-04">—</td>
+<td class="gt_row gt_right" headers="fame_138-5">—</td>
+<td class="gt_row gt_right" headers="total_fame">0</td>
+<td class="gt_row gt_right" headers="avg_fame">—</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="total_decks_used">0</td>
 <td class="gt_row gt_right" headers="rating">—</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="name">christopher26</td>
 <td class="gt_row gt_left" headers="tag">#P8CRCUP0</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">7d 4h</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">512d 22h</td>
 <td class="gt_row gt_left" headers="role">coLeader</td>
 <td class="gt_row gt_right" headers="trophies" style="background-color: #C9E9D9; color: #000000">8000</td>
 <td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
 <td class="gt_row gt_right" headers="donations_received">0</td>
 <td class="gt_row gt_right" headers="war_day_wins">0</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #FCFCFE; color: #000000">2</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFAF5; color: #000000">11</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #E3DDF0; color: #000000">27</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FEE577; color: #000000">73</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #9A9A9A; color: #FFFFFF">108</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">114</td>
-<td class="gt_row gt_right" headers="fame_122-1">—</td>
-<td class="gt_row gt_right" headers="total_fame">0</td>
-<td class="gt_row gt_right" headers="avg_fame">—</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="total_decks_used">0</td>
-<td class="gt_row gt_right" headers="rating">—</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="name">Toupes67</td>
-<td class="gt_row gt_left" headers="tag">#90QR8LQV8</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">111d 3h</td>
-<td class="gt_row gt_left" headers="role">elder</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #D5EEE1; color: #000000">7346</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">29</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #E9EAF5; color: #000000">13</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">110</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">116</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">116</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">117</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">117</td>
-<td class="gt_row gt_right" headers="fame_122-1">—</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #FDFCFE; color: #000000">2</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFBEB; color: #000000">11</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #E5E5E5; color: #000000">27</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #AD9159; color: #FFFFFF">73</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">—</td>
+<td class="gt_row gt_right" headers="fame_138-04">—</td>
+<td class="gt_row gt_right" headers="fame_138-5">—</td>
 <td class="gt_row gt_right" headers="total_fame">—</td>
 <td class="gt_row gt_right" headers="avg_fame">—</td>
 <td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="total_decks_used">—</td>
+<td class="gt_row gt_right" headers="rating">—</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="name">DOM6CI</td>
+<td class="gt_row gt_left" headers="tag">#UR2V9P2PR</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">103d 17h</td>
+<td class="gt_row gt_left" headers="role">member</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #D7EEE3; color: #000000">7257</td>
+<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="donations_received">0</td>
+<td class="gt_row gt_right" headers="war_day_wins">0</td>
+<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #FCFCFC; color: #000000">3</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #EDE4D7; color: #000000">17</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">—</td>
+<td class="gt_row gt_right" headers="fame_138-04">—</td>
+<td class="gt_row gt_right" headers="fame_138-5">—</td>
+<td class="gt_row gt_right" headers="total_fame">—</td>
+<td class="gt_row gt_right" headers="avg_fame">—</td>
+<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #D48792; color: #FFFFFF">—</td>
 <td class="gt_row gt_right" headers="total_decks_used">—</td>
 <td class="gt_row gt_right" headers="rating">—</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="name">TANMAY</td>
-<td class="gt_row gt_left" headers="tag">#92CJPJPCL</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">19d 6h</td>
-<td class="gt_row gt_left" headers="role">member</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #D7EEE3; color: #000000">7242</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">2</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFAF5; color: #000000">11</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #EEEAF6; color: #000000">17</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFF7D8; color: #000000">21</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #DEDEDE; color: #000000">34</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #C9B28B; color: #000000">50</td>
-<td class="gt_row gt_right" headers="fame_122-1">—</td>
-<td class="gt_row gt_right" headers="total_fame">0</td>
-<td class="gt_row gt_right" headers="avg_fame">—</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="total_decks_used">0</td>
-<td class="gt_row gt_right" headers="rating">—</td>
-</tr>
-<tr class="odd">
 <td class="gt_row gt_left" headers="name">Timbo</td>
 <td class="gt_row gt_left" headers="tag">#8GYQ90P2</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">197d 18h</td>
+<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">274d 11h</td>
 <td class="gt_row gt_left" headers="role">coLeader</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #D7EEE3; color: #000000">7214</td>
+<td class="gt_row gt_right" headers="trophies" style="background-color: #D8EFE3; color: #000000">7185</td>
 <td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
 <td class="gt_row gt_right" headers="donations_received">0</td>
 <td class="gt_row gt_right" headers="war_day_wins">196</td>
 <td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FCD7B3; color: #000000">83</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #9D8CCB; color: #FFFFFF">95</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #F7DC38; color: #000000">101</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #FFFFFF; color: #000000">110</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #FFFFFF; color: #000000">110</td>
-<td class="gt_row gt_right" headers="fame_122-1">—</td>
+<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="legendary" style="background-color: #FFFFFF; color: #000000">0</td>
+<td class="gt_row gt_right" headers="gold" style="background-color: #FBE15D; color: #000000">86</td>
+<td class="gt_row gt_right" headers="silver" style="background-color: #A3A3A3; color: #FFFFFF">98</td>
+<td class="gt_row gt_right" headers="bronze" style="background-color: #876815; color: #FFFFFF">103</td>
+<td class="gt_row gt_right" headers="fame_138-01">—</td>
+<td class="gt_row gt_right" headers="fame_138-02">—</td>
+<td class="gt_row gt_right" headers="fame_138-03">—</td>
+<td class="gt_row gt_right" headers="fame_138-04">—</td>
+<td class="gt_row gt_right" headers="fame_138-5">—</td>
 <td class="gt_row gt_right" headers="total_fame">—</td>
 <td class="gt_row gt_right" headers="avg_fame">—</td>
 <td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-01" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-02" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-03" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-04" style="background-color: #D48792; color: #FFFFFF">—</td>
+<td class="gt_row gt_right" headers="decks_used_138-5" style="background-color: #D48792; color: #FFFFFF">—</td>
 <td class="gt_row gt_right" headers="total_decks_used">—</td>
-<td class="gt_row gt_right" headers="rating">—</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="name">SlickTrick.2</td>
-<td class="gt_row gt_left" headers="tag">#P0VR2Q20P</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">17d 5h</td>
-<td class="gt_row gt_left" headers="role">member</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #DEF1E8; color: #000000">6849</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">35</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFDFA; color: #000000">5</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #F7F5FB; color: #000000">8</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFCEE; color: #000000">9</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #EFEFEF; color: #000000">16</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #E0D2BB; color: #000000">29</td>
-<td class="gt_row gt_right" headers="fame_122-1">—</td>
-<td class="gt_row gt_right" headers="total_fame">0</td>
-<td class="gt_row gt_right" headers="avg_fame">—</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="total_decks_used">0</td>
-<td class="gt_row gt_right" headers="rating">—</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="name">disruption</td>
-<td class="gt_row gt_left" headers="tag">#8VQJV8R02</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">133d 10h</td>
-<td class="gt_row gt_left" headers="role">member</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #EEF8F3; color: #000000">5940</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">124</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFEDDC; color: #000000">38</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #C9BFE3; color: #000000">52</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFE783; color: #000000">67</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #A8A8A8; color: #000000">92</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #826307; color: #FFFFFF">107</td>
-<td class="gt_row gt_right" headers="fame_122-1">—</td>
-<td class="gt_row gt_right" headers="total_fame">—</td>
-<td class="gt_row gt_right" headers="avg_fame">—</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="total_decks_used">—</td>
-<td class="gt_row gt_right" headers="rating">—</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="name">cctvBender</td>
-<td class="gt_row gt_left" headers="tag">#28UP9VCJ9</td>
-<td class="gt_row gt_left" headers="last_seen" style="background-color: #982649; color: #FFFFFF">57d 15h</td>
-<td class="gt_row gt_left" headers="role">member</td>
-<td class="gt_row gt_right" headers="trophies" style="background-color: #FBFDFC; color: #000000">5240</td>
-<td class="gt_row gt_right" headers="donations" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="donations_received">0</td>
-<td class="gt_row gt_right" headers="war_day_wins">23</td>
-<td class="gt_row gt_right" headers="elite" style="background-color: #FFFFFF; color: #000000">0</td>
-<td class="gt_row gt_right" headers="maxed" style="background-color: #FFFEFD; color: #000000">2</td>
-<td class="gt_row gt_right" headers="legendary" style="background-color: #F9F7FC; color: #000000">6</td>
-<td class="gt_row gt_right" headers="gold" style="background-color: #FFFAE7; color: #000000">13</td>
-<td class="gt_row gt_right" headers="silver" style="background-color: #DDDDDD; color: #000000">35</td>
-<td class="gt_row gt_right" headers="bronze" style="background-color: #A18344; color: #FFFFFF">83</td>
-<td class="gt_row gt_right" headers="fame_122-1">—</td>
-<td class="gt_row gt_right" headers="total_fame">0</td>
-<td class="gt_row gt_right" headers="avg_fame">—</td>
-<td class="gt_row gt_right" headers="activity" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="decks_used_122-1" style="background-color: #D48792; color: #FFFFFF">—</td>
-<td class="gt_row gt_right" headers="total_decks_used">0</td>
 <td class="gt_row gt_right" headers="rating">—</td>
 </tr>
 </tbody>
@@ -1625,15 +2439,50 @@ Decks Used
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1685,13 +2534,14 @@ Decks Used
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -1711,7 +2561,8 @@ Decks Used
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1720,8 +2571,69 @@ Decks Used
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1735,6 +2647,7 @@ Decks Used
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1897,44 +2810,54 @@ Decks Used
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2032,6 +2955,9 @@ Decks Used
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
