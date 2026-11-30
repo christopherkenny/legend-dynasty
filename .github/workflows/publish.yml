@@ -1,8 +1,9 @@
 on:
   push:
     branches: main
+  workflow_dispatch:
   schedule:
-    - cron: '55 8,20 * * *'
+    - cron: '53 8,20 * * *'
 
 name: Render and Publish
 
